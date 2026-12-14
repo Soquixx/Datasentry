@@ -4,22 +4,42 @@ import pandas as pd
 
 def compare_datasets(original, cleaned):
 
-    original_missing = int(original.isna().sum().sum())
-    cleaned_missing = int(cleaned.isna().sum().sum())
+    # Missing value counts
+    original_missing = original.isna().sum()
+    cleaned_missing = cleaned.isna().sum()
 
-    original_duplicates = int(
-        original.duplicated().sum()
+    # Compare common columns
+    common_columns = original.columns.intersection(
+        cleaned.columns
     )
 
-    cleaned_duplicates = int(
-        cleaned.duplicated().sum()
+    missing_changes = pd.DataFrame({
+        "Column": common_columns,
+        "Original Missing": [
+            int(original_missing[col])
+            for col in common_columns
+        ],
+        "Cleaned Missing": [
+            int(cleaned_missing[col])
+            for col in common_columns
+        ]
+    })
+
+    missing_changes["Change"] = (
+        missing_changes["Cleaned Missing"]
+        - missing_changes["Original Missing"]
     )
 
-    common_columns = [
-        col for col in original.columns
-        if col in cleaned.columns
-    ]
+    # Calculate missing value changes
+    new_missing = int(
+        missing_changes["Change"].clip(lower=0).sum()
+    )
 
+    missing_reduced = int(
+        (-missing_changes["Change"]).clip(lower=0).sum()
+    )
+
+    # Detect data type changes
     dtype_changes = []
 
     for column in common_columns:
@@ -37,23 +57,28 @@ def compare_datasets(original, cleaned):
 
     dtype_df = pd.DataFrame(dtype_changes)
 
+    # Duplicate analysis
+    original_duplicates = int(original.duplicated().sum())
+    cleaned_duplicates = int(cleaned.duplicated().sum())
+
+    # Dataset comparison
     comparison = pd.DataFrame({
         "Metric": [
             "Total Rows",
             "Total Columns",
-            "Missing Values",
+            "Missing Cells",
             "Duplicate Rows"
         ],
         "Original": [
             len(original),
             len(original.columns),
-            original_missing,
+            int(original_missing.sum()),
             original_duplicates
         ],
         "Cleaned": [
             len(cleaned),
             len(cleaned.columns),
-            cleaned_missing,
+            int(cleaned_missing.sum()),
             cleaned_duplicates
         ]
     })
@@ -61,8 +86,11 @@ def compare_datasets(original, cleaned):
     return {
         "comparison": comparison,
         "dtype_changes": dtype_df,
+        "missing_changes": missing_changes,
+        "new_missing": new_missing,
+        "missing_reduced": missing_reduced,
+        "resolved_missing": missing_reduced,
         "rows_removed": len(original) - len(cleaned),
-        "missing_reduced": original_missing - cleaned_missing,
         "duplicates_reduced": (
             original_duplicates - cleaned_duplicates
         )
