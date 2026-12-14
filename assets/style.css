@@ -1,0 +1,197 @@
+:root {
+    --bg: #101419;
+    --surface: #191f27;
+    --surface-hover: #222c37;
+    --text: #edf2f7;
+    --muted: #9ba7b4;
+    --border: #2b3542;
+    --accent: #42d6a4;
+    --input-bg: #191f27;
+}
+
+.stApp {
+    background: var(--bg);
+    color: var(--text);
+}
+
+/* Main content */
+
+.block-container {
+    width: 100%;
+    max-width: 1480px;
+    padding: clamp(1rem, 3vw, 2.5rem);
+}
+
+.brand-name {
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    color: var(--text);
+}
+
+.brand-dot {
+    color: var(--accent);
+}
+
+.brand-description {
+    color: var(--muted);
+    font-size: 0.95rem;
+    margin-top: 2px;
+}
+
+
+h1, h2, h3, h4, p, label {
+    color: var(--text);
+}
+
+[data-testid="stCaptionContainer"] {
+    color: var(--muted);
+}
+
+
+hr {
+    border-color: var(--border);
+}
+
+[data-testid="stMetric"] {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: clamp(0.8rem, 2vw, 1.2rem);
+}
+
+[data-testid="stMetricLabel"] {
+    color: var(--muted);
+}
+
+[data-testid="stMetricValue"] {
+    color: var(--text);
+    font-weight: 700;
+}
+
+.stTabs [data-baseweb="tab-list"] {
+    gap: 8px;
+    border-bottom: 1px solid var(--border);
+    flex-wrap: nowrap;
+    overflow-x: auto;
+}
+
+.stTabs [data-baseweb="tab"] {
+    color: var(--muted);
+    padding: 12px 16px;
+    white-space: nowrap;
+}
+
+.stTabs [aria-selected="true"] {
+    color: var(--accent) !important;
+}
+
+.stButton button,
+.stDownloadButton button,
+.stFormSubmitButton button {
+    border-radius: 10px;
+    font-weight: 600;
+    min-height: 42px;
+    transition: transform 0.2s ease;
+}
+
+.stButton button:hover,
+.stDownloadButton button:hover {
+    transform: translateY(-1px);
+}
+
+
+[data-baseweb="select"] > div,
+[data-baseweb="input"] > div,
+[data-baseweb="textarea"] > div {
+    background: var(--input-bg);
+    border-color: var(--border);
+    border-radius: 9px;
+}
+
+[data-testid="stDataFrame"] {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+[data-testid="stFileUploader"] {
+    background: var(--surface);
+    border: 1px dashed var(--border);
+    border-radius: 14px;
+    padding: 12px;
+}
+
+
+[data-testid="stExpander"] {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+/* Tablets */
+
+@media (max-width: 900px) {
+
+    .block-container {
+        padding: 1.25rem;
+    }
+
+    .stTabs [data-baseweb="tab"] {
+        padding: 10px 12px;
+        font-size: 0.9rem;
+    }
+
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+
+    .block-container {
+        padding: 0.8rem;
+    }
+
+    .brand-name {
+        font-size: 1.8rem;
+    }
+
+    .brand-description {
+        font-size: 0.8rem;
+    }
+
+    .stTabs [data-baseweb="tab-list"] {
+        gap: 4px;
+    }
+
+    .stTabs [data-baseweb="tab"] {
+        padding: 9px 10px;
+        font-size: 0.8rem;
+    }
+
+    [data-testid="stMetric"] {
+        padding: 0.8rem;
+    }
+
+    [data-testid="stMetricValue"] {
+        font-size: 1.2rem;
+    }
+
+    .stButton button,
+    .stDownloadButton button {
+        width: 100%;
+    }
+
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+
+}
